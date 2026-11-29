@@ -4,7 +4,8 @@
 // the grader expects to find them. Run it locally with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -21,6 +22,11 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing beside main.ts — nothing to hand in.');
+  process.exit(1);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
@@ -28,7 +34,14 @@ if (existsSync(join(here, 'screenshots'))) {
 }
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  const gameFiles = readdirSync(join(out, 'game'), { recursive: true }).length;
+  const shots = existsSync(join(out, 'screenshots')) ? readdirSync(join(out, 'screenshots')).length : 0;
+  console.log(
+    `main.ts: handed in ${gameFiles} game files and ${shots} screenshots; ` +
+    `dossier.json is ${statSync(join(out, 'dossier.json')).size} bytes.`,
+  );
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`main.ts: no dossier.json written: ${err.message}`);

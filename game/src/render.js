@@ -6,7 +6,7 @@ import { BALL_RADIUS, COLORS, CRATE_SIZE, FIELD, GRAVITY_MAX, GRAVITY_MIN, GROUN
 import { LEVELS, levelTargetY, towerHeight } from './challenge.js';
 import { corners } from './physics.js';
 
-export const SLIDER = { x: 774, y: 24, w: 128, h: 8 };
+export const SLIDER = { x: 774, y: 24, w: 100, h: 8 };
 
 /** The toolbar's buttons for the current state, in draw order. Input hit-tests this list. */
 export function toolbarLayout(app) {

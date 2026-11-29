@@ -89,8 +89,8 @@ export function towerPlan(levelIndex) {
   const plan = [];
   for (let layer = 0; layer < layers; layer++) {
     const restY = GROUND_Y - size / 2 - layer * size;
-    plan.push({ tool: 'box', x: TOWER_X - size / 2 - 1, y: restY - 5 });
-    plan.push({ tool: 'box', x: TOWER_X + size / 2 + 1, y: restY - 5 });
+    plan.push({ tool: 'box', x: TOWER_X - size / 2 - 1, y: restY - 3 });
+    plan.push({ tool: 'box', x: TOWER_X + size / 2 + 1, y: restY - 3 });
   }
   return plan.slice(0, level.boxes);
 }

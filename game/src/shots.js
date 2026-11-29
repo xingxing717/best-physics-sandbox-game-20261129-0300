@@ -16,14 +16,14 @@ import { addBody, buildBounds, clearDynamic, spawnBall, spawnCrate, spawnPlank, 
 export function buildShowcase(world) {
   buildBounds(world);
   clearDynamic(world);
-  // The castle, right of centre.
+  // The castle, right of centre, clear of the title panel.
   for (let layer = 0; layer < 3; layer++) {
-    spawnCrate(world, 892, GROUND_Y - 26 - layer * 52);
-    spawnCrate(world, 1024, GROUND_Y - 26 - layer * 52);
+    spawnCrate(world, 1006, GROUND_Y - 26 - layer * 52);
+    spawnCrate(world, 1138, GROUND_Y - 26 - layer * 52);
   }
-  spawnPlank(world, 958, GROUND_Y - 3 * 52 - 8);
-  spawnCrate(world, 958, GROUND_Y - 3 * 52 - 8 - 33);
-  spawnBall(world, 958, GROUND_Y - 3 * 52 - 8 - 66 - 20);
+  spawnPlank(world, 1072, GROUND_Y - 3 * 52 - 8);
+  spawnCrate(world, 1072, GROUND_Y - 3 * 52 - 8 - 33);
+  spawnBall(world, 1072, GROUND_Y - 3 * 52 - 8 - 66 - 20);
   // A ramp on the left with a ball part-way down it.
   spawnRamp(world, 268, GROUND_Y - 42, 0.30);
   const rampBall = spawnBall(world, 226, GROUND_Y - 108);
@@ -58,7 +58,7 @@ export function runAutopilot(world, ch, maxSteps = 60 * 60) {
       const piece = plan[index++];
       spawnCrate(world, piece.x, piece.y);
       ch.pieces.box = Math.max(0, ch.pieces.box - 1);
-      wait = 34;
+      wait = 48;
     }
     runSteps(world, 1, ch);
     wait -= 1;
@@ -75,17 +75,17 @@ export function stageShot(name, app) {
     app.screen = 'play';
     buildBounds(world);
     startLevel(world, challenge, 0);
-    // Half a tower stands; a heavy ball is already flying at it. Freeze mid-collapse.
+    // The full tower stands; a heavy ball is already rolling at its base. Freeze
+    // mid-collapse, with the tower coming down and crates in the air.
     const plan = towerPlan(0);
-    for (const piece of plan.slice(0, 6)) {
-      spawnCrate(world, piece.x, piece.y + 5);
+    for (const piece of plan) {
+      spawnCrate(world, piece.x, piece.y + 3);
       challenge.pieces.box -= 1;
     }
     runSteps(world, 42, challenge);
-    const ball = addBody(world, makeCircle(330, 300, 27, { kind: 'ball', color: '#d84f3a', density: 3.2, rest: 0.3 }));
-    ball.vx = 560;
-    ball.vy = -40;
-    runSteps(world, 34, challenge);
+    const ball = addBody(world, makeCircle(292, 646, 30, { kind: 'ball', color: '#d84f3a', density: 4, rest: 0.25 }));
+    ball.vx = 820;
+    runSteps(world, 37, challenge);
     challenge.timeLeft = 61.4;
     challenge.hold = 0;
     return;

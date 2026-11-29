@@ -215,7 +215,7 @@ function demoTick(dt) {
       app.challenge.pieces.box -= 1;
       spawnCrate(world, piece.x, piece.y);
     }
-    demo.wait = 0.55;
+    demo.wait = 0.8;
   }
 }
 
